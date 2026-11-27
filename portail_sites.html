@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlas — ton portail web</title>
+<meta name="description" content="Un portail pour découvrir et accéder directement à des sites utiles, culturels, créatifs et pratiques.">
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--text:#eef3ff;--muted:#a9b5ce;--line:#263451;--accent:#8b9cff;--accent2:#62e0c1;--shadow:0 18px 55px #0004}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#1d2b50 0,transparent 36%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{max-width:1200px;margin:auto;padding:0 24px}
+header{padding:22px 0;border-bottom:1px solid #ffffff12;background:#0b1020cc;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:1.35rem;letter-spacing:-.04em}.logo{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#0b1020;font-weight:900}.nav small{color:var(--muted)}
+.hero{padding:70px 0 42px;text-align:center}.eyebrow{display:inline-flex;padding:7px 12px;border:1px solid #ffffff20;border-radius:999px;color:#cbd5ff;background:#ffffff08;font-size:.82rem}.hero h1{font-size:clamp(2.4rem,7vw,5.2rem);line-height:1.02;letter-spacing:-.065em;margin:20px auto 16px;max-width:850px}.gradient{background:linear-gradient(100deg,#aab4ff,#6be4c6);color:transparent;background-clip:text}.hero p{color:var(--muted);max-width:650px;margin:0 auto 28px}
+.searchbox{max-width:760px;margin:0 auto;background:#f8faff;border-radius:18px;padding:8px;display:flex;gap:8px;box-shadow:var(--shadow)}.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#17213a;padding:14px 16px;font-size:1rem}.searchbox select{border:0;border-left:1px solid #dfe5f1;background:transparent;color:#25304a;padding:0 12px;max-width:125px;outline:0}.searchbox button{border:0;border-radius:12px;background:#17213a;color:white;font-weight:750;padding:0 22px;cursor:pointer}.searchhint{font-size:.82rem;color:#7f8ba5;margin-top:12px}
+.quick{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:26px 0 0}.chip{border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:#d4def4;background:#ffffff06;font-size:.88rem;cursor:pointer}.chip:hover,.chip.active{background:#242f4c;border-color:#6e7ed5;color:white}
+main{padding:12px 0 70px}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:28px 0 18px}.sectionhead h2{margin:0;font-size:1.55rem;letter-spacing:-.04em}.sectionhead p{margin:5px 0 0;color:var(--muted);font-size:.92rem}.count{color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.site{border:1px solid var(--line);border-radius:18px;padding:17px;background:linear-gradient(145deg,#17223a,#11182a);transition:transform .18s,border-color .18s;display:flex;flex-direction:column;min-height:174px}.site:hover{transform:translateY(-3px);border-color:#7184d7}.site-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}.site-icon{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#ffffff0b;display:grid;place-items:center;font-size:1.35rem;border:1px solid #ffffff0b}.site h3{margin:0;font-size:1.02rem}.site .domain{font-size:.75rem;color:#9eadd0}.site p{color:var(--muted);font-size:.88rem;margin:0 0 15px;flex:1}.visit{display:flex;align-items:center;justify-content:space-between;color:#c8d1ff;font-weight:700;font-size:.86rem}.visit span{color:var(--accent2)}.empty{padding:40px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--muted);display:none}
+footer{border-top:1px solid #ffffff12;padding:25px 0;color:var(--muted);font-size:.85rem}.footerline{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+@media(max-width:950px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:680px){.wrap{padding:0 15px}.hero{padding:50px 0 30px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.site{padding:13px;min-height:185px}.searchbox{flex-wrap:wrap}.searchbox input{width:100%;flex-basis:100%}.searchbox select{flex:1;border-left:0;border-top:1px solid #dfe5f1;padding:12px}.searchbox button{padding:12px 18px}.nav small{display:none}}@media(max-width:390px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#top"><span class="logo">A</span> ATLAS <small style="font-weight:500;letter-spacing:0;color:#9eadd0">/ portail web</small></a><small>Explore le web, directement.</small></div></header>
+<section class="hero wrap" id="top"><span class="eyebrow">✦ Des sites utiles, au même endroit</span><h1>Le web, <span class="gradient">sans détour.</span></h1><p>Découvre des sites sélectionnés pour apprendre, créer, acheter, chercher et t'inspirer. Clique sur une fiche pour ouvrir le site lui-même.</p>
+<form class="searchbox" id="searchForm"><input id="searchInput" type="search" placeholder="Chercher un site, un thème, un outil…" autocomplete="off" aria-label="Chercher dans le catalogue"><select id="engine" aria-label="Moteur de recherche"><option value="google">Google</option><option value="bing">Bing</option><option value="duck">DuckDuckGo</option></select><button type="submit">Rechercher ↗</button></form><div class="searchhint">Recherche dans le catalogue en direct ; appuie sur Entrée pour chercher sur Google.</div>
+<div class="quick" id="quickCats"></div></section>
+<main class="wrap"><div class="sectionhead"><div><h2 id="catalogTitle">À découvrir</h2><p id="catalogDesc">Une sélection de sites pour commencer.</p></div><div class="count" id="count"></div></div><div class="grid" id="grid"></div><div class="empty" id="empty">Aucun site ne correspond. Essaie un autre mot-clé ou lance la recherche sur Google.</div></main>
+<footer><div class="wrap footerline"><span>ATLAS · Répertoire de sites</span><span>Les sites s'ouvrent directement dans un nouvel onglet. Les liens externes sont indépendants.</span></div></footer>
+<script>
+const categories=["Tout","Recherche","IA & création","Culture & musées","Dictionnaires & langues","Vêtements & shopping","Jeux & jouets","Éducation","Sport","Tech & outils","Médias"];
+const sites=[
+{n:"Google",d:"google.com",u:"https://www.google.com",c:"Recherche",i:"🔎",t:"Le moteur de recherche par défaut pour trouver des pages, images et informations."},
+{n:"Bing",d:"bing.com",u:"https://www.bing.com",c:"Recherche",i:"🌐",t:"Un moteur de recherche généraliste avec recherche d’images et de vidéos."},
+{n:"DuckDuckGo",d:"duckduckgo.com",u:"https://duckduckgo.com",c:"Recherche",i:"🦆",t:"Moteur de recherche axé sur la confidentialité."},
+{n:"Qwant",d:"qwant.com",u:"https://www.qwant.com",c:"Recherche",i:"🟣",t:"Moteur de recherche européen."},
+{n:"Wolfram Alpha",d:"wolframalpha.com",u:"https://www.wolframalpha.com",c:"Recherche",i:"∑",t:"Réponses calculées en mathématiques, sciences et données."},
+{n:"ChatGPT",d:"chatgpt.com",u:"https://chatgpt.com",c:"IA & création",i:"✳️",t:"Assistant IA pour apprendre, rédiger, analyser et créer."},
+{n:"Claude",d:"claude.ai",u:"https://claude.ai",c:"IA & création",i:"✦",t:"Assistant IA pour le raisonnement et le travail sur des textes."},
+{n:"Gemini",d:"gemini.google.com",u:"https://gemini.google.com",c:"IA & création",i:"💫",t:"Assistant IA de Google."},
+{n:"Perplexity",d:"perplexity.ai",u:"https://www.perplexity.ai",c:"IA & création",i:"🔍",t:"Recherche assistée par IA avec références."},
+{n:"Microsoft Copilot",d:"copilot.microsoft.com",u:"https://copilot.microsoft.com",c:"IA & création",i:"🌀",t:"Assistant IA et aide à la recherche."},
+{n:"Canva",d:"canva.com",u:"https://www.canva.com",c:"IA & création",i:"🎨",t:"Création de présentations, affiches, visuels et documents."},
+{n:"Adobe Express",d:"express.adobe.com",u:"https://www.adobe.com/express/",c:"IA & création",i:"🖌️",t:"Outils simples de création graphique et de contenu."},
+{n:"Pinterest",d:"pinterest.com",u:"https://www.pinterest.com",c:"IA & création",i:"📌",t:"Trouver des idées, inspirations et références visuelles."},
+{n:"Musée du Louvre",d:"louvre.fr",u:"https://www.louvre.fr",c:"Culture & musées",i:"🏛️",t:"Collections, œuvres et visites du musée du Louvre."},
+{n:"Musée d’Orsay",d:"musee-orsay.fr",u:"https://www.musee-orsay.fr",c:"Culture & musées",i:"🖼️",t:"Art du XIXe siècle et collections impressionnistes."},
+{n:"Musée d’Histoire naturelle",d:"mnhn.fr",u:"https://www.mnhn.fr",c:"Culture & musées",i:"🦕",t:"Sciences naturelles, biodiversité et expositions."},
+{n:"Google Arts & Culture",d:"artsandculture.google.com",u:"https://artsandculture.google.com",c:"Culture & musées",i:"🎭",t:"Visites virtuelles et découvertes culturelles du monde."},
+{n:"BnF — Gallica",d:"gallica.bnf.fr",u:"https://gallica.bnf.fr",c:"Culture & musées",i:"📚",t:"Livres, journaux, cartes et archives numérisés."},
+{n:"Le dictionnaire Larousse",d:"larousse.fr",u:"https://www.larousse.fr/dictionnaires",c:"Dictionnaires & langues",i:"📖",t:"Définitions, conjugaison et dictionnaires bilingues."},
+{n:"Le Robert",d:"dictionnaire.lerobert.com",u:"https://dictionnaire.lerobert.com",c:"Dictionnaires & langues",i:"📘",t:"Définitions et usages de la langue française."},
+{n:"CNRTL",d:"cnrtl.fr",u:"https://www.cnrtl.fr",c:"Dictionnaires & langues",i:"📝",t:"Définitions, étymologie et ressources linguistiques."},
+{n:"WordReference",d:"wordreference.com",u:"https://www.wordreference.com",c:"Dictionnaires & langues",i:"🌍",t:"Dictionnaires bilingues et forums de traduction."},
+{n:"DeepL",d:"deepl.com",u:"https://www.deepl.com/translator",c:"Dictionnaires & langues",i:"💬",t:"Traduction de textes et de documents."},
+{n:"Google Traduction",d:"translate.google.com",u:"https://translate.google.com",c:"Dictionnaires & langues",i:"🗣️",t:"Traduction rapide de textes et de pages web."},
+{n:"Conjugaison — Le Figaro",d:"lefigaro.fr/langue-francaise",u:"https://leconjugueur.lefigaro.fr",c:"Dictionnaires & langues",i:"✍️",t:"Conjuguer les verbes français."},
+{n:"Vinted",d:"vinted.fr",u:"https://www.vinted.fr",c:"Vêtements & shopping",i:"👕",t:"Acheter et vendre des vêtements et accessoires de seconde main."},
+{n:"Zalando",d:"zalando.fr",u:"https://www.zalando.fr",c:"Vêtements & shopping",i:"👟",t:"Mode, chaussures et accessoires."},
+{n:"Uniqlo",d:"uniqlo.com/fr",u:"https://www.uniqlo.com/fr/fr/",c:"Vêtements & shopping",i:"🧥",t:"Vêtements du quotidien et basiques."},
+{n:"Decathlon",d:"decathlon.fr",u:"https://www.decathlon.fr",c:"Vêtements & shopping",i:"🏃",t:"Équipements et vêtements de sport."},
+{n:"Nike",d:"nike.com/fr",u:"https://www.nike.com/fr",c:"Vêtements & shopping",i:"✔️",t:"Chaussures, vêtements et équipements sportifs."},
+{n:"Lego",d:"lego.com/fr-fr",u:"https://www.lego.com/fr-fr",c:"Jeux & jouets",i:"🧱",t:"Univers LEGO, sets et idées de construction."},
+{n:"JouéClub",d:"joueclub.fr",u:"https://www.joueclub.fr",c:"Jeux & jouets",i:"🧸",t:"Jouets, jeux de société et loisirs."},
+{n:"King Jouet",d:"king-jouet.com",u:"https://www.king-jouet.com",c:"Jeux & jouets",i:"🎲",t:"Catalogue de jouets et jeux pour tous les âges."},
+{n:"Board Game Arena",d:"boardgamearena.com",u:"https://boardgamearena.com",c:"Jeux & jouets",i:"♟️",t:"Jouer à des jeux de société en ligne."},
+{n:"Wikipedia",d:"fr.wikipedia.org",u:"https://fr.wikipedia.org",c:"Éducation",i:"🌐",t:"Encyclopédie collaborative pour découvrir un sujet et ses sources."},
+{n:"Khan Academy",d:"fr.khanacademy.org",u:"https://fr.khanacademy.org",c:"Éducation",i:"🎓",t:"Cours et exercices gratuits, notamment en mathématiques."},
+{n:"Lumni",d:"lumni.fr",u:"https://www.lumni.fr",c:"Éducation",i:"📺",t:"Ressources éducatives pour les élèves."},
+{n:"Kartable",d:"kartable.fr",u:"https://www.kartable.fr",c:"Éducation",i:"📒",t:"Cours, fiches et exercices scolaires."},
+{n:"OpenStax",d:"openstax.org",u:"https://openstax.org",c:"Éducation",i:"📗",t:"Manuels scolaires et universitaires gratuits."},
+{n:"Géoportail",d:"geoportail.gouv.fr",u:"https://www.geoportail.gouv.fr",c:"Éducation",i:"🗺️",t:"Cartes et données géographiques françaises."},
+{n:"World Athletics",d:"worldathletics.org",u:"https://worldathletics.org",c:"Sport",i:"🏅",t:"Actualités, résultats et statistiques de l’athlétisme."},
+{n:"Olympics",d:"olympics.com",u:"https://olympics.com/fr",c:"Sport",i:"🥇",t:"Jeux olympiques, disciplines et athlètes."},
+{n:"L’Équipe",d:"lequipe.fr",u:"https://www.lequipe.fr",c:"Sport",i:"📰",t:"Actualités et résultats sportifs."},
+{n:"Strava",d:"strava.com",u:"https://www.strava.com",c:"Sport",i:"🚴",t:"Suivi et partage d’activités sportives."},
+{n:"GitHub",d:"github.com",u:"https://github.com",c:"Tech & outils",i:"💻",t:"Hébergement de projets de code et collaboration."},
+{n:"CodePen",d:"codepen.io",u:"https://codepen.io",c:"Tech & outils",i:"🧪",t:"Tester et partager des créations web."},
+{n:"W3Schools",d:"w3schools.com",u:"https://www.w3schools.com",c:"Tech & outils",i:"🛠️",t:"Tutoriels et exemples HTML, CSS, JavaScript et autres langages."},
+{n:"MDN Web Docs",d:"developer.mozilla.org",u:"https://developer.mozilla.org/fr",c:"Tech & outils",i:"📐",t:"Documentation de référence pour le développement web."},
+{n:"Unsplash",d:"unsplash.com",u:"https://unsplash.com",c:"Tech & outils",i:"📷",t:"Photographies utilisables selon les conditions de licence."},
+{n:"Google Drive",d:"drive.google.com",u:"https://drive.google.com",c:"Tech & outils",i:"☁️",t:"Stockage et partage de fichiers en ligne."},
+{n:"Notion",d:"notion.so",u:"https://www.notion.so",c:"Tech & outils",i:"📓",t:"Prise de notes, organisation et gestion de projets."},
+{n:"YouTube",d:"youtube.com",u:"https://www.youtube.com",c:"Médias",i:"▶️",t:"Vidéos, documentaires, tutoriels et divertissement."},
+{n:"Arte",d:"arte.tv",u:"https://www.arte.tv/fr/",c:"Médias",i:"🎬",t:"Documentaires, films, séries et programmes culturels."},
+{n:"France.tv",d:"france.tv",u:"https://www.france.tv",c:"Médias",i:"📺",t:"Programmes et émissions du service public."},
+{n:"Radio France",d:"radiofrance.fr",u:"https://www.radiofrance.fr",c:"Médias",i:"🎧",t:"Radios, podcasts et actualités."},
+{n:"Manga Plus",d:"mangaplus.shueisha.co.jp",u:"https://mangaplus.shueisha.co.jp",c:"Médias",i:"📚",t:"Lecture officielle de mangas disponibles sur la plateforme."},
+{n:"WEBTOON",d:"webtoons.com",u:"https://www.webtoons.com/fr/",c:"Médias",i:"💬",t:"Webcomics et séries illustrées."}
+];
+let active="Tout",query="";
+const grid=document.getElementById('grid'),count=document.getElementById('count'),title=document.getElementById('catalogTitle'),desc=document.getElementById('catalogDesc'),empty=document.getElementById('empty');
+function renderCats(){const box=document.getElementById('quickCats');box.innerHTML='';categories.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c===active?' active':'');b.textContent=c;b.onclick=()=>{active=c;renderCats();render()};box.appendChild(b)})}
+function render(){const q=query.trim().toLocaleLowerCase('fr');const list=sites.filter(s=>(active==='Tout'||s.c===active)&&(!q||(s.n+' '+s.d+' '+s.c+' '+s.t).toLocaleLowerCase('fr').includes(q)));grid.innerHTML='';list.forEach(s=>{const a=document.createElement('a');a.className='site';a.href=s.u;a.target='_blank';a.rel='noopener noreferrer';a.innerHTML=`<div class="site-top"><div class="site-icon">${s.i}</div><div><h3></h3><div class="domain"></div></div></div><p></p><div class="visit">Visiter le site <span>↗</span></div>`;a.querySelector('h3').textContent=s.n;a.querySelector('.domain').textContent=s.d;a.querySelector('p').textContent=s.t;grid.appendChild(a)});count.textContent=list.length+' site'+(list.length>1?'s':'');title.textContent=q?'Résultats du catalogue':(active==='Tout'?'À découvrir':active);desc.textContent=q?'Sites correspondant à ta recherche.':'Clique sur une fiche pour ouvrir directement le site.';empty.style.display=list.length?'none':'block';grid.style.display=list.length?'grid':'none'}
+document.getElementById('searchInput').addEventListener('input',e=>{query=e.target.value;render()});
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('searchInput').value.trim();if(!q){document.getElementById('searchInput').focus();return}const engines={google:'https://www.google.com/search?q=',bing:'https://www.bing.com/search?q=',duck:'https://duckduckgo.com/?q='};window.open(engines[document.getElementById('engine').value]+encodeURIComponent(q),'_blank','noopener')});
+renderCats();render();
+</script>
+</body>
+</html>
